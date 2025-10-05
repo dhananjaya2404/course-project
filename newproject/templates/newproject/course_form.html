@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }} | Course Management{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">{{ title }}</h3>
+                </div>
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <div class="mb-3">
+                            <label for="{{ form.title.id_for_label }}" class="form-label">Title</label>
+                            {{ form.title.errors }}
+                            <input type="text" name="{{ form.title.name }}" id="{{ form.title.id_for_label }}" 
+                                   class="form-control {% if form.title.errors %}is-invalid{% endif %}"
+                                   value="{{ form.title.value|default:'' }}" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="{{ form.description.id_for_label }}" class="form-label">Description</label>
+                            {{ form.description.errors }}
+                            <textarea name="{{ form.description.name }}" id="{{ form.description.id_for_label }}" 
+                                      class="form-control {% if form.description.errors %}is-invalid{% endif %}"
+                                      rows="5" required>{{ form.description.value|default:'' }}</textarea>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.duration.id_for_label }}" class="form-label">Duration (in weeks)</label>
+                                {{ form.duration.errors }}
+                                <input type="number" name="{{ form.duration.name }}" id="{{ form.duration.id_for_label }}" 
+                                       class="form-control {% if form.duration.errors %}is-invalid{% endif %}"
+                                       value="{{ form.duration.value|default:'' }}" required>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.fee.id_for_label }}" class="form-label">Fee ($)</label>
+                                {{ form.fee.errors }}
+                                <input type="number" name="{{ form.fee.name }}" id="{{ form.fee.id_for_label }}" 
+                                       class="form-control {% if form.fee.errors %}is-invalid{% endif %}"
+                                       value="{{ form.fee.value|default:'' }}" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="{{ form.category.id_for_label }}" class="form-label">Category</label>
+                            {{ form.category.errors }}
+                            <input type="text" name="{{ form.category.name }}" id="{{ form.category.id_for_label }}" 
+                                   class="form-control {% if form.category.errors %}is-invalid{% endif %}"
+                                   value="{{ form.category.value|default:'' }}" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="{{ form.image.id_for_label }}" class="form-label">Course Image</label>
+                            {{ form.image.errors }}
+                            <input type="file" name="{{ form.image.name }}" id="{{ form.image.id_for_label }}" 
+                                   class="form-control {% if form.image.errors %}is-invalid{% endif %}"
+                                   accept="image/*">
+                            {% if form.instance.image %}
+                            <div class="mt-2">
+                                <p>Current image: <a href="{{ form.instance.image.url }}" target="_blank">View</a></p>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="image-clear" id="image-clear">
+                                    <label class="form-check-label" for="image-clear">
+                                        Clear image
+                                    </label>
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="{% url 'course_list' %}" class="btn btn-secondary me-md-2">Cancel</a>
+                            <button type="submit" class="btn btn-primary">Save Course</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
